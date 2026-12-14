@@ -23,7 +23,7 @@ def vehicle(t):
 def rec(**k):
     r = dict(vehicles=None, inj_egy=0, inj_for=0, inj_arab=0, inj_unspec=0, dead_egy=0, dead_for=0, dead_arab=0,
              dead_unspec=0, road="غير محدد", type="تصادم", note="", amb_ref=None, amb_called=None, amb_arrived=None,
-             resp_min=None, amb_count=None)
+             resp_min=None, amb_count=None, geo_check=False)
     r.update(k); return r
 out = []
 # 1) ملف بلاغات 2021-2022 (التواريخ المخزنة كـ datetime كانت مقلوبة يوم/شهر)
@@ -75,6 +75,14 @@ for r in out:
         h = lambda t: int(t[:2]) * 60 + int(t[3:])
         r.update(date=dt.date.fromisoformat(d), amb_ref=ref, amb_called=a, amb_arrived=b, amb_count=c,
                  resp_min=h(b) - h(a) if h(b) >= h(a) else h(b) + 1440 - h(a), note=(r["note"] + " " + note).strip())
+# 5) تصحيحات الإحداثيات
+for r in out:
+    k = r["date"].isoformat()
+    if k == "2026-04-22":  # الإحداثي الأصلي لمطار شرم الشيخ بينما الحادث أمام مطار الطور (28.2083, 33.6458)
+        r.update(lat=28.2083, lon=33.6458, note=(r["note"] + " صُحّح الإحداثي: كان يشير لمطار شرم الشيخ والحادث أمام مطار الطور.").strip())
+    if k in ("2022-07-05", "2023-09-12", "2023-01-04"):
+        r["geo_check"] = True
+        r["note"] = (r["note"] + " موقع تقريبي: الإحداثي لا يطابق وصف المكان، يحتاج مراجعة.").strip()
 out.sort(key=lambda r: r["date"])
 for i, r in enumerate(out, 1):
     r["id"] = i; r["year"] = r["date"].year; r["month"] = r["date"].month; r["date"] = r["date"].isoformat()

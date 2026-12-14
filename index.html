@@ -39,6 +39,17 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--sea) 1
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
 @media(max-width:900px){.kpi{grid-column:span 6}.w8,.w6,.w4{grid-column:span 12}#map{height:340px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(16px,4vw,48px)}.chips:not(:empty){padding-top:12px}
+.chip{background:var(--sea);color:#fff;border:0;border-radius:99px;padding:3px 12px;font-size:13px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.mh h2{margin:0}
+.mh label{font-size:13px;color:var(--mute);display:flex;gap:6px;align-items:center}.mh input{min-width:0}
+tr.sel{background:color-mix(in srgb,var(--sand) 30%,transparent)}
+.bmc{background:var(--card)!important;color:var(--ink);border-radius:var(--r);direction:rtl;min-width:150px}
+.bmc button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:0;background:transparent;padding:7px 10px;text-align:right}
+.bmc .bmt{font-weight:600;border-bottom:1px solid var(--line)}.bmc .bm[hidden]{display:none}
+.bm button i{width:22px;height:16px;border-radius:3px;border:1px solid var(--line)}.bm button.on{background:color-mix(in srgb,var(--sea) 18%,transparent);font-weight:600}
+.coord{background:color-mix(in srgb,var(--card) 88%,transparent);padding:2px 8px;border-radius:4px;font-size:12px;color:var(--ink)}
+.leaflet-bar a{color:#222}
 </style>
 </head>
 <body>
@@ -54,13 +65,14 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--sea) 1
   <label>بحث في المكان<input id="fQ" type="search" placeholder="مثال: الريف المصري"></label>
   <button id="reset" type="button">إعادة الضبط</button>
 </div>
+<div id="chips" class="chips"></div>
 <main>
   <div class="card kpi"><b id="k1">0</b><span>حادث</span></div>
   <div class="card kpi"><b id="k2">0</b><span>مصاب</span></div>
   <div class="card kpi dead"><b id="k3">0</b><span>وفاة</span></div>
   <div class="card kpi"><b id="k4">–</b><span>متوسط زمن وصول الإسعاف (دقيقة)</span><div class="note" id="k4n"></div></div>
 
-  <div class="card w8"><h2>مواقع الحوادث</h2><div id="map"></div>
+  <div class="card w8"><div class="mh"><h2>مواقع الحوادث</h2><label><input type="checkbox" id="ext">تصفية الحوادث حسب نطاق الخريطة</label></div><div id="map"></div>
     <div class="legend"><span><i style="background:var(--sea)"></i>إصابات فقط</span><span><i style="background:var(--red)"></i>وفاة</span><span>حجم الدائرة = عدد المصابين</span></div></div>
   <div class="card w4"><h2>الحوادث والمصابون حسب السنة</h2><div class="chart" style="height:430px"><canvas id="cYear"></canvas></div></div>
 
@@ -75,72 +87,120 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--sea) 1
       <th data-k="date">التاريخ</th><th data-k="city">المدينة</th><th data-k="place">المكان</th><th data-k="vehicle">المركبة</th>
       <th data-k="inj_total">مصابون</th><th data-k="dead_total">وفيات</th><th data-k="hospital">الإخلاء</th></tr></thead>
       <tbody id="rows"></tbody></table></div>
+    <p class="note">اضغط على أي عمود أو شريحة في الرسوم لتصفية اللوحة كلها، واضغط عليه ثانية لإلغاء التصفية.</p>
     <p class="note">الأرقام تعبّر عن الحوادث المسجّلة في الملفات المرفوعة فقط. بعض الحقول (المدينة ونوع الطريق في ملف 2021–2022) مستنتجة من وصف المكان، وبعضها غير متوفر للمصادر الأقدم.</p></div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data.js"></script>
 <script>
-const $=id=>document.getElementById(id), AR=new Intl.NumberFormat('ar-EG'), fmt=v=>AR.format(v);
+const $=id=>document.getElementById(id), AR=new Intl.NumberFormat('ar-EG',{useGrouping:false}), fmt=v=>AR.format(v);
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DIM={year:'السنة',city:'المدينة',road:'الطريق',vehicle:'المركبة',hospital:'الإخلاء',month:'الشهر'};
+const SEL={year:'fYear',city:'fCity',road:'fRoad',vehicle:'fVeh'};
+const S={year:'',city:'',road:'',vehicle:'',hospital:'',month:''};
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const lab=(k,v)=>k==='month'?MONTHS[v-1]:k==='year'?fmt(v):v;
 const uniq=k=>[...new Set(INCIDENTS.map(r=>r[k]))].sort((a,b)=>String(a).localeCompare(String(b),'ar'));
-const F={fYear:'year',fCity:'city',fRoad:'road',fVeh:'vehicle'};
-Object.entries(F).forEach(([id,k])=>{
-  const vals=k==='year'?uniq(k).reverse():uniq(k);
-  $(id).innerHTML='<option value="">الكل</option>'+vals.map(v=>`<option value="${v}">${k==='year'?fmt(v).replace(/٬/g,''):v}</option>`).join('');
-  $(id).onchange=render;
+let extentOn=false,sortK='date',sortD=-1,charts={},cur=[];
+
+Object.entries(SEL).forEach(([k,id])=>{
+  const v=k==='year'?uniq(k).reverse():uniq(k);
+  $(id).innerHTML='<option value="">الكل</option>'+v.map(x=>`<option value="${x}">${lab(k,x)}</option>`).join('');
+  $(id).onchange=()=>{S[k]=$(id).value;update(true)};
 });
-$('fQ').oninput=render;
-$('reset').onclick=()=>{Object.keys(F).forEach(i=>$(i).value='');$('fQ').value='';render()};
-$('last').textContent=Math.max(...INCIDENTS.map(r=>r.year)).toString().replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+$('fQ').oninput=()=>update(true);
+$('ext').onchange=e=>{extentOn=e.target.checked;update(false)};
+$('reset').onclick=()=>{Object.keys(S).forEach(k=>S[k]='');$('fQ').value='';$('ext').checked=extentOn=false;update(true)};
+$('last').textContent=fmt(Math.max(...INCIDENTS.map(r=>r.year)));
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;render(false)});
+function toggle(k,v){S[k]=String(S[k])===String(v)?'':String(v);update(true)}
 
-let sortK='date',sortD=-1,charts={},map,layer,sel;
-document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;render()});
-map=L.map('map',{scrollWheelZoom:false}).setView([28.5,33.7],7);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-layer=L.layerGroup().addTo(map);
+/* ---------- الخريطة (طبقات Esri) ---------- */
+const ESRI='https://services.arcgisonline.com/ArcGIS/rest/services/';
+const BM={'الشوارع':{u:'World_Street_Map',c:'#e6dcc3'},'قمر صناعي':{u:'World_Imagery',c:'#2f4a35',lab:1},'طبوغرافية':{u:'World_Topo_Map',c:'#b7cfa0'},
+ 'رمادي فاتح':{u:'Canvas/World_Light_Gray_Base',c:'#dcdcdc',z:16},'رمادي داكن':{u:'Canvas/World_Dark_Gray_Base',c:'#3a3a3a',z:16},'OpenStreetMap':{osm:1,c:'#aad3df'}};
+const map=L.map('map',{scrollWheelZoom:true,zoomControl:true}).setView([28.5,33.7],7);
+let baseL,labL;
+function setBase(n){
+  const b=BM[n];if(baseL)map.removeLayer(baseL);if(labL){map.removeLayer(labL);labL=null}
+  baseL=b.osm?L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19})
+    :L.tileLayer(`${ESRI}${b.u}/MapServer/tile/{z}/{y}/{x}`,{attribution:'Tiles © Esri',maxZoom:b.z||18,maxNativeZoom:b.z||18});
+  baseL.addTo(map).bringToBack();
+  if(b.lab)labL=L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18}).addTo(map);
+  document.querySelectorAll('.bm button').forEach(x=>x.classList.toggle('on',x.dataset.n===n));
+}
+const BMCtl=L.Control.extend({options:{position:'topright'},onAdd(){
+  const d=L.DomUtil.create('div','bmc leaflet-bar');
+  d.innerHTML=`<button type="button" class="bmt" title="تغيير الخريطة الأساسية">الخرائط الأساسية ▾</button><div class="bm" hidden>${Object.entries(BM).map(([n,b])=>`<button type="button" data-n="${n}"><i style="background:${b.c}"></i>${n}</button>`).join('')}</div>`;
+  L.DomEvent.disableClickPropagation(d);
+  d.querySelector('.bmt').onclick=()=>{const p=d.querySelector('.bm');p.hidden=!p.hidden};
+  d.querySelectorAll('.bm button').forEach(b=>b.onclick=()=>{setBase(b.dataset.n);d.querySelector('.bm').hidden=true});
+  return d}});
+new BMCtl().addTo(map);
+const HomeCtl=L.Control.extend({options:{position:'topleft'},onAdd(){
+  const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<a href="#" title="عرض كل الحوادث" role="button">⌂</a>';
+  L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();$('ext').checked=extentOn=false;update(true)};return d}});
+new HomeCtl().addTo(map);
+L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
+const CoordCtl=L.Control.extend({options:{position:'bottomright'},onAdd(){this.d=L.DomUtil.create('div','coord');this.d.textContent='مرّر المؤشر على الخريطة';return this.d}});
+const cc=new CoordCtl().addTo(map);
+map.on('mousemove',e=>cc.d.textContent=`${e.latlng.lat.toFixed(4)}° ش ، ${e.latlng.lng.toFixed(4)}° ق`);
+setBase(matchMedia('(prefers-color-scheme:dark)').matches?'رمادي داكن':'رمادي فاتح');
+const layer=L.layerGroup().addTo(map);
+map.on('moveend',()=>{if(extentOn)render(false)});
 
-function count(rows,k){const m={};rows.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
-function chart(id,type,labels,sets,opt={}){
+/* ---------- الرسوم المرتبطة ---------- */
+function chart(id,k,type,keys,sets,opt={}){
   if(charts[id])charts[id].destroy();
   Chart.defaults.font.family='"IBM Plex Sans Arabic",Tahoma,sans-serif';Chart.defaults.color=css('--mute');
-  charts[id]=new Chart($(id),{type,data:{labels,datasets:sets},options:{maintainAspectRatio:false,animation:false,
+  const dim=c=>keys.map(v=>!S[k]||String(v)===S[k]?c:c+'55');
+  sets.forEach(s=>s.backgroundColor=Array.isArray(s.backgroundColor)?s.backgroundColor.map((c,i)=>!S[k]||String(keys[i])===S[k]?c:c+'55'):dim(s.backgroundColor));
+  charts[id]=new Chart($(id),{type,data:{labels:keys.map(v=>lab(k,v)),datasets:sets},options:{maintainAspectRatio:false,animation:false,
+    onClick:(e,_,c)=>{const h=c.getElementsAtEventForMode(e,'nearest',{intersect:true},true);if(h.length)toggle(k,keys[h[0].index])},
+    onHover:(e,h)=>e.native.target.style.cursor=h.length?'pointer':'default',
     plugins:{legend:{display:sets.length>1||type==='doughnut',rtl:true,labels:{boxWidth:12}}},
     scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:60}},y:{beginAtZero:true,ticks:{precision:0},grid:{color:css('--line')}}},...opt}});
 }
-function render(){
-  const q=$('fQ').value.trim();
-  const rows=INCIDENTS.filter(r=>Object.entries(F).every(([id,k])=>!$(id).value||String(r[k])===$(id).value)&&(!q||r.place.includes(q)));
-  const sum=k=>rows.reduce((s,r)=>s+r[k],0), resp=rows.filter(r=>r.resp_min!=null);
+const hz={indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false},ticks:{autoSkip:false}}}};
+
+function update(fit){
+  Object.entries(SEL).forEach(([k,id])=>$(id).value=S[k]);
+  $('chips').innerHTML=Object.entries(S).filter(([,v])=>v).map(([k,v])=>`<button class="chip" data-k="${k}">${DIM[k]}: ${lab(k,v)} ✕</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{S[c.dataset.k]='';update(true)});
+  render(fit);
+}
+function render(fit){
+  const q=$('fQ').value.trim(),ext=extentOn?map.getBounds():null;
+  const base=r=>(!q||r.place.includes(q))&&(!ext||ext.contains([r.lat,r.lon]));
+  const rowsFor=skip=>INCIDENTS.filter(r=>base(r)&&Object.keys(S).every(k=>k===skip||!S[k]||String(r[k])===S[k]));
+  const rows=rowsFor(),sum=k=>rows.reduce((s,r)=>s+r[k],0),resp=rows.filter(r=>r.resp_min!=null);
   $('k1').textContent=fmt(rows.length);$('k2').textContent=fmt(sum('inj_total'));$('k3').textContent=fmt(sum('dead_total'));
   $('k4').textContent=resp.length?fmt(Math.round(resp.reduce((s,r)=>s+r.resp_min,0)/resp.length)):'–';
   $('k4n').textContent=resp.length?`محسوب من ${fmt(resp.length)} بلاغ فقط (توفرت أوقاته)`:'لا توجد أوقات وصول مسجلة';
   const sea=css('--sea'),sand=css('--sand'),red=css('--red');
-  // سنة
-  const ys=[...new Set(rows.map(r=>r.year))].sort();
-  chart('cYear','bar',ys.map(y=>fmt(y).replace(/٬/g,'')),[
-    {label:'حوادث',data:ys.map(y=>rows.filter(r=>r.year===y).length),backgroundColor:sea},
-    {label:'مصابون',data:ys.map(y=>rows.filter(r=>r.year===y).reduce((s,r)=>s+r.inj_total,0)),backgroundColor:sand}]);
-  const bar=(id,k,color,horiz)=>{const c=count(rows,k);chart(id,'bar',c.map(x=>x[0]),[{label:'حوادث',data:c.map(x=>x[1]),backgroundColor:color}],horiz?{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}:{})};
-  bar('cCity','city',sea,true);bar('cHosp','hospital',sand,true);bar('cRoad','road',sea,false);
-  const mc=Array(12).fill(0);rows.forEach(r=>mc[r.month-1]++);
-  chart('cMonth','bar',MONTHS,[{label:'حوادث',data:mc,backgroundColor:sea}],{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false},ticks:{autoSkip:false}}}});
-  const v=count(rows,'vehicle');
-  chart('cVeh','doughnut',v.map(x=>x[0]),[{data:v.map(x=>x[1]),backgroundColor:[sea,sand,red,'#6b8f71','#8a6fb0','#c5c9c7','#3a5a6b'],borderWidth:0}],{plugins:{legend:{position:'bottom',rtl:true,labels:{boxWidth:12}}}});
-  // خريطة
+  const cnt=(k,skip=k)=>{const m={};rowsFor(skip).forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const ry=rowsFor('year'),ys=[...new Set(ry.map(r=>r.year))].sort();
+  chart('cYear','year','bar',ys,[{label:'حوادث',data:ys.map(y=>ry.filter(r=>r.year===y).length),backgroundColor:sea},{label:'مصابون',data:ys.map(y=>ry.filter(r=>r.year===y).reduce((s,r)=>s+r.inj_total,0)),backgroundColor:sand}]);
+  const bar=(id,k,c,o)=>{const e=cnt(k);chart(id,k,'bar',e.map(x=>x[0]),[{label:'حوادث',data:e.map(x=>x[1]),backgroundColor:c}],o)};
+  bar('cCity','city',sea,hz);bar('cHosp','hospital',sand,hz);bar('cRoad','road',sea,{});
+  const rm=rowsFor('month'),mc=MONTHS.map((_,i)=>rm.filter(r=>r.month===i+1).length);
+  chart('cMonth','month','bar',MONTHS.map((_,i)=>i+1),[{label:'حوادث',data:mc,backgroundColor:sea}],hz);
+  const v=cnt('vehicle'),pal=[sea,sand,red,'#6b8f71','#8a6fb0','#c5c9c7','#3a5a6b'];
+  chart('cVeh','vehicle','doughnut',v.map(x=>x[0]),[{data:v.map(x=>x[1]),backgroundColor:v.map((_,i)=>pal[i%7]),borderWidth:0}],{plugins:{legend:{position:'bottom',rtl:true,labels:{boxWidth:12}}}});
   layer.clearLayers();const pts=[];
-  rows.forEach(r=>{const m=L.circleMarker([r.lat,r.lon],{radius:6+Math.sqrt(r.inj_total)*3,color:r.dead_total?red:sea,fillColor:r.dead_total?red:sea,fillOpacity:.55,weight:2})
-    .bindPopup(`<div dir="rtl"><b>${r.date}</b> — ${r.city}<br>${r.place}<br>مصابون: ${fmt(r.inj_total)} | وفيات: ${fmt(r.dead_total)}${r.resp_min!=null?`<br>وصول الإسعاف: ${fmt(r.resp_min)} دقيقة`:''}${r.note?`<br><small>${r.note}</small>`:''}</div>`).addTo(layer);r._m=m;pts.push([r.lat,r.lon])});
-  if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:10});
-  // جدول
-  rows.sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
+  rows.forEach(r=>{r._m=L.circleMarker([r.lat,r.lon],{radius:6+Math.sqrt(r.inj_total)*3,color:r.dead_total?red:sea,fillColor:r.dead_total?red:sea,fillOpacity:.6,weight:2})
+    .bindPopup(`<div dir="rtl"><b>${r.date}</b> — ${r.city}<br>${r.place}<br>مصابون: ${fmt(r.inj_total)} | وفيات: ${fmt(r.dead_total)}${r.resp_min!=null?`<br>وصول الإسعاف: ${fmt(r.resp_min)} دقيقة`:''}${r.note?`<br><small>${r.note}</small>`:''}</div>`)
+    .on('popupopen',()=>hi(r.id)).addTo(layer);pts.push([r.lat,r.lon])});
+  if(fit&&!extentOn&&pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:10});
+  cur=rows.sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
   $('cnt').textContent=`(${fmt(rows.length)})`;
-  $('rows').innerHTML=rows.map(r=>`<tr data-i="${r.id}"><td>${r.date}</td><td>${r.city}</td><td>${r.place}</td><td>${r.vehicle}</td><td>${fmt(r.inj_total)}</td><td class="${r.dead_total?'d':''}">${fmt(r.dead_total)}</td><td>${r.hospital}</td></tr>`).join('')||'<tr><td colspan="7">لا توجد حوادث بهذه الفلاتر. جرّب «إعادة الضبط».</td></tr>';
-  document.querySelectorAll('#rows tr[data-i]').forEach(tr=>tr.onclick=()=>{const r=rows.find(x=>x.id==tr.dataset.i);map.setView([r.lat,r.lon],11);r._m.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('rows').innerHTML=cur.map(r=>`<tr data-i="${r.id}"><td>${r.date}</td><td>${r.city}</td><td>${r.place}</td><td>${r.vehicle}</td><td>${fmt(r.inj_total)}</td><td class="${r.dead_total?'d':''}">${fmt(r.dead_total)}</td><td>${r.hospital}</td></tr>`).join('')||'<tr><td colspan="7">لا توجد حوادث بهذه الفلاتر. جرّب «إعادة الضبط».</td></tr>';
+  document.querySelectorAll('#rows tr[data-i]').forEach(tr=>tr.onclick=()=>{const r=cur.find(x=>x.id==tr.dataset.i);map.setView([r.lat,r.lon],Math.max(map.getZoom(),11));r._m.openPopup();hi(r.id);$('map').scrollIntoView({behavior:'smooth',block:'center'})});
 }
-render();
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+function hi(id){document.querySelectorAll('#rows tr').forEach(t=>t.classList.toggle('sel',t.dataset.i==id));const t=document.querySelector('#rows tr.sel');if(t)t.scrollIntoView({block:'nearest'})}
+update(true);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>render(false));
 </script>
 </body>
 </html>
