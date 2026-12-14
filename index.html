@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حوادث الجمال على طرق جنوب سيناء</title>
+<meta name="description" content="لوحة مؤشرات لحوادث تصادم المركبات بالجمال على طرق جنوب سيناء من بيانات هيئة الإسعاف المصرية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#14232b;--mute:#5d6f76;--line:#d9e0dd;--sea:#0e7c86;--sand:#e2b04a;--red:#c8372d;--r:6px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1f;--card:#16252c;--ink:#e8eeec;--mute:#93a7ad;--line:#27393f;--sea:#3bb4be;--sand:#e8bb5a;--red:#ef6a60}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+header{padding:28px clamp(16px,4vw,48px) 8px}
+h1{margin:0;font-size:clamp(24px,4vw,38px);font-weight:700;line-height:1.25}
+header p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.filters{position:sticky;top:0;z-index:500;display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px clamp(16px,4vw,48px);background:var(--bg);border-bottom:1px solid var(--line)}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+select,input,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px;min-width:130px}
+button{cursor:pointer;min-width:0;font-weight:600}
+:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+main{padding:16px clamp(16px,4vw,48px) 48px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.card h2{margin:0 0 10px;font-size:16px;font-weight:600}
+.kpi{grid-column:span 3}.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:700}.kpi span{color:var(--mute);font-size:13px}
+.kpi.dead b{color:var(--red)}
+.w8{grid-column:span 8}.w6{grid-column:span 6}.w4{grid-column:span 4}.w12{grid-column:span 12}
+#map{height:430px;border-radius:var(--r)}
+.chart{position:relative;height:260px}
+.tbl{overflow:auto;max-height:480px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--sea) 10%,transparent)}
+.d{color:var(--red);font-weight:700}
+.note{font-size:12px;color:var(--mute)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:4px}
+@media(max-width:900px){.kpi{grid-column:span 6}.w8,.w6,.w4{grid-column:span 12}#map{height:340px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>حوادث الجمال على طرق جنوب سيناء</h1>
+  <p>تجميع لبلاغات حوادث تصادم المركبات بالجمال من سجلات هيئة الإسعاف المصرية، من 2021 حتى <span id="last"></span>.</p>
+</header>
+<div class="filters">
+  <label>السنة<select id="fYear"></select></label>
+  <label>المدينة<select id="fCity"></select></label>
+  <label>نوع الطريق<select id="fRoad"></select></label>
+  <label>نوع المركبة<select id="fVeh"></select></label>
+  <label>بحث في المكان<input id="fQ" type="search" placeholder="مثال: الريف المصري"></label>
+  <button id="reset" type="button">إعادة الضبط</button>
+</div>
+<main>
+  <div class="card kpi"><b id="k1">0</b><span>حادث</span></div>
+  <div class="card kpi"><b id="k2">0</b><span>مصاب</span></div>
+  <div class="card kpi dead"><b id="k3">0</b><span>وفاة</span></div>
+  <div class="card kpi"><b id="k4">–</b><span>متوسط زمن وصول الإسعاف (دقيقة)</span><div class="note" id="k4n"></div></div>
+
+  <div class="card w8"><h2>مواقع الحوادث</h2><div id="map"></div>
+    <div class="legend"><span><i style="background:var(--sea)"></i>إصابات فقط</span><span><i style="background:var(--red)"></i>وفاة</span><span>حجم الدائرة = عدد المصابين</span></div></div>
+  <div class="card w4"><h2>الحوادث والمصابون حسب السنة</h2><div class="chart" style="height:430px"><canvas id="cYear"></canvas></div></div>
+
+  <div class="card w4"><h2>حسب المدينة</h2><div class="chart"><canvas id="cCity"></canvas></div></div>
+  <div class="card w4"><h2>حسب الشهر</h2><div class="chart"><canvas id="cMonth"></canvas></div></div>
+  <div class="card w4"><h2>نوع المركبة</h2><div class="chart"><canvas id="cVeh"></canvas></div></div>
+  <div class="card w6"><h2>جهة الإخلاء</h2><div class="chart"><canvas id="cHosp"></canvas></div></div>
+  <div class="card w6"><h2>نوع الطريق</h2><div class="chart"><canvas id="cRoad"></canvas></div></div>
+
+  <div class="card w12"><h2>سجل الحوادث <span class="note" id="cnt"></span></h2>
+    <div class="tbl"><table><thead><tr>
+      <th data-k="date">التاريخ</th><th data-k="city">المدينة</th><th data-k="place">المكان</th><th data-k="vehicle">المركبة</th>
+      <th data-k="inj_total">مصابون</th><th data-k="dead_total">وفيات</th><th data-k="hospital">الإخلاء</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <p class="note">الأرقام تعبّر عن الحوادث المسجّلة في الملفات المرفوعة فقط. بعض الحقول (المدينة ونوع الطريق في ملف 2021–2022) مستنتجة من وصف المكان، وبعضها غير متوفر للمصادر الأقدم.</p></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), AR=new Intl.NumberFormat('ar-EG'), fmt=v=>AR.format(v);
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const uniq=k=>[...new Set(INCIDENTS.map(r=>r[k]))].sort((a,b)=>String(a).localeCompare(String(b),'ar'));
+const F={fYear:'year',fCity:'city',fRoad:'road',fVeh:'vehicle'};
+Object.entries(F).forEach(([id,k])=>{
+  const vals=k==='year'?uniq(k).reverse():uniq(k);
+  $(id).innerHTML='<option value="">الكل</option>'+vals.map(v=>`<option value="${v}">${k==='year'?fmt(v).replace(/٬/g,''):v}</option>`).join('');
+  $(id).onchange=render;
+});
+$('fQ').oninput=render;
+$('reset').onclick=()=>{Object.keys(F).forEach(i=>$(i).value='');$('fQ').value='';render()};
+$('last').textContent=Math.max(...INCIDENTS.map(r=>r.year)).toString().replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+let sortK='date',sortD=-1,charts={},map,layer,sel;
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:-1;sortK=k;render()});
+map=L.map('map',{scrollWheelZoom:false}).setView([28.5,33.7],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+layer=L.layerGroup().addTo(map);
+
+function count(rows,k){const m={};rows.forEach(r=>m[r[k]]=(m[r[k]]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function chart(id,type,labels,sets,opt={}){
+  if(charts[id])charts[id].destroy();
+  Chart.defaults.font.family='"IBM Plex Sans Arabic",Tahoma,sans-serif';Chart.defaults.color=css('--mute');
+  charts[id]=new Chart($(id),{type,data:{labels,datasets:sets},options:{maintainAspectRatio:false,animation:false,
+    plugins:{legend:{display:sets.length>1||type==='doughnut',rtl:true,labels:{boxWidth:12}}},
+    scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:60}},y:{beginAtZero:true,ticks:{precision:0},grid:{color:css('--line')}}},...opt}});
+}
+function render(){
+  const q=$('fQ').value.trim();
+  const rows=INCIDENTS.filter(r=>Object.entries(F).every(([id,k])=>!$(id).value||String(r[k])===$(id).value)&&(!q||r.place.includes(q)));
+  const sum=k=>rows.reduce((s,r)=>s+r[k],0), resp=rows.filter(r=>r.resp_min!=null);
+  $('k1').textContent=fmt(rows.length);$('k2').textContent=fmt(sum('inj_total'));$('k3').textContent=fmt(sum('dead_total'));
+  $('k4').textContent=resp.length?fmt(Math.round(resp.reduce((s,r)=>s+r.resp_min,0)/resp.length)):'–';
+  $('k4n').textContent=resp.length?`محسوب من ${fmt(resp.length)} بلاغ فقط (توفرت أوقاته)`:'لا توجد أوقات وصول مسجلة';
+  const sea=css('--sea'),sand=css('--sand'),red=css('--red');
+  // سنة
+  const ys=[...new Set(rows.map(r=>r.year))].sort();
+  chart('cYear','bar',ys.map(y=>fmt(y).replace(/٬/g,'')),[
+    {label:'حوادث',data:ys.map(y=>rows.filter(r=>r.year===y).length),backgroundColor:sea},
+    {label:'مصابون',data:ys.map(y=>rows.filter(r=>r.year===y).reduce((s,r)=>s+r.inj_total,0)),backgroundColor:sand}]);
+  const bar=(id,k,color,horiz)=>{const c=count(rows,k);chart(id,'bar',c.map(x=>x[0]),[{label:'حوادث',data:c.map(x=>x[1]),backgroundColor:color}],horiz?{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false}}}}:{})};
+  bar('cCity','city',sea,true);bar('cHosp','hospital',sand,true);bar('cRoad','road',sea,false);
+  const mc=Array(12).fill(0);rows.forEach(r=>mc[r.month-1]++);
+  chart('cMonth','bar',MONTHS,[{label:'حوادث',data:mc,backgroundColor:sea}],{indexAxis:'y',scales:{x:{beginAtZero:true,ticks:{precision:0}},y:{grid:{display:false},ticks:{autoSkip:false}}}});
+  const v=count(rows,'vehicle');
+  chart('cVeh','doughnut',v.map(x=>x[0]),[{data:v.map(x=>x[1]),backgroundColor:[sea,sand,red,'#6b8f71','#8a6fb0','#c5c9c7','#3a5a6b'],borderWidth:0}],{plugins:{legend:{position:'bottom',rtl:true,labels:{boxWidth:12}}}});
+  // خريطة
+  layer.clearLayers();const pts=[];
+  rows.forEach(r=>{const m=L.circleMarker([r.lat,r.lon],{radius:6+Math.sqrt(r.inj_total)*3,color:r.dead_total?red:sea,fillColor:r.dead_total?red:sea,fillOpacity:.55,weight:2})
+    .bindPopup(`<div dir="rtl"><b>${r.date}</b> — ${r.city}<br>${r.place}<br>مصابون: ${fmt(r.inj_total)} | وفيات: ${fmt(r.dead_total)}${r.resp_min!=null?`<br>وصول الإسعاف: ${fmt(r.resp_min)} دقيقة`:''}${r.note?`<br><small>${r.note}</small>`:''}</div>`).addTo(layer);r._m=m;pts.push([r.lat,r.lon])});
+  if(pts.length)map.fitBounds(pts,{padding:[30,30],maxZoom:10});
+  // جدول
+  rows.sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
+  $('cnt').textContent=`(${fmt(rows.length)})`;
+  $('rows').innerHTML=rows.map(r=>`<tr data-i="${r.id}"><td>${r.date}</td><td>${r.city}</td><td>${r.place}</td><td>${r.vehicle}</td><td>${fmt(r.inj_total)}</td><td class="${r.dead_total?'d':''}">${fmt(r.dead_total)}</td><td>${r.hospital}</td></tr>`).join('')||'<tr><td colspan="7">لا توجد حوادث بهذه الفلاتر. جرّب «إعادة الضبط».</td></tr>';
+  document.querySelectorAll('#rows tr[data-i]').forEach(tr=>tr.onclick=()=>{const r=rows.find(x=>x.id==tr.dataset.i);map.setView([r.lat,r.lon],11);r._m.openPopup();$('map').scrollIntoView({behavior:'smooth',block:'center'})});
+}
+render();
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+</script>
+</body>
+</html>
