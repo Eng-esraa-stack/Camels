@@ -3,7 +3,7 @@
 
 بيانات موحدة ومنظفة لحوادث تصادم المركبات بالجمال على طرق جنوب سيناء (2021-05-05 إلى 2026-11-17)، مجمّعة من تقارير هيئة الإسعاف المصرية - فرع جنوب سيناء. جاهزة لبناء لوحات المؤشرات (Azure / Power BI / Grafana وغيرها).
 
-A cleaned, unified dataset of 41 camel–vehicle collisions on South Sinai roads, compiled from Egyptian Ambulance Organization (South Sinai branch) reports. Ready for dashboards.
+A cleaned, unified dataset of 41 camel–vehicle collisions on South Sinai roads, compiled from Egyptian Ambulance Organization (South Sinai branch) reports. Dashboard-ready.
 
 ## الملفات / Files
 
@@ -15,6 +15,18 @@ A cleaned, unified dataset of 41 camel–vehicle collisions on South Sinai roads
 | `data/ambulance_reports.csv` | 5 بلاغات إسعاف مع زمن الاستجابة (بدون بيانات شخصية) |
 | `docs/data_dictionary.md` | شرح الأعمدة وجدول توحيد المستشفيات |
 | `docs/change_log.md` | كل التصحيحات التي أُجريت على الملفات الأصلية |
+
+## الربط بلوحة المؤشرات / Connecting a dashboard
+
+استخدم الرابط المباشر للملف (غيّر `USER` و`REPO` باسمك واسم المستودع):
+
+```
+https://raw.githubusercontent.com/USER/REPO/main/data/camel_accidents.csv
+```
+
+- **Power BI:** Get Data ← Web ← الصق الرابط.
+- **Azure Data Explorer:** `.ingest into table Accidents (h'<الرابط>') with (format='csv', ignoreFirstRecord=true)`
+- أي تحديث يُرفع على GitHub يظهر في اللوحة عند تحديث البيانات.
 
 ## ملخص / Summary
 
@@ -33,11 +45,11 @@ A cleaned, unified dataset of 41 camel–vehicle collisions on South Sinai roads
 - بيانات 2025 تحتوي حادثة واحدة فقط وقد تكون غير مكتملة.
 - جنسية المصابين غير متوفرة في بيانات 2021-2022 (أعمدة `*_unclassified`).
 - المدينة في بيانات 2021-2022 مستنتجة من الموقع.
-- انظر `docs/change_log.md` للتفاصيل الكاملة.
+- التفاصيل الكاملة في `docs/change_log.md`.
 
 ## الخصوصية
 
-لا تحتوي البيانات على أسماء أشخاص ولا أرقام لوحات سيارات، وقد حُذفت من المصادر الأصلية قبل النشر.
+لا تحتوي البيانات على أسماء أشخاص ولا أرقام لوحات سيارات.
 
 ## الترخيص
 

@@ -1,0 +1,1481 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.054599,
+     27.867896
+    ]
+   },
+   "properties": {
+    "id": 1,
+    "incident_date": "2021-05-05",
+    "year": 2021,
+    "month_no": 5,
+    "month_name_ar": "مايو",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم ربع نقل مع جمل",
+    "incident_location": "الطريق الجديد15ك من شرم الشيخ اتجاه الطور",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ربع نقل",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 2,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "تم تصحيح التاريخ (كان اليوم والشهر مقلوبين)؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.328109,
+     28.708812
+    ]
+   },
+   "properties": {
+    "id": 2,
+    "incident_date": "2021-07-27",
+    "year": 2021,
+    "month_no": 7,
+    "month_name_ar": "يوليو",
+    "city": "طور سيناء",
+    "incident_description": "تصادم ملاكي مع جمل",
+    "incident_location": "بعد مفارق كاترين اتجاه الطور",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 6,
+    "injured_total": 6,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر؛ نوع الطريق مُستكمل يدوياً"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.677884,
+     29.82485
+    ]
+   },
+   "properties": {
+    "id": 3,
+    "incident_date": "2021-09-20",
+    "year": 2021,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ميكروباص بجمل",
+    "incident_location": "بعد عيون موسي اتجاه شرم الشيخ",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ميكروباص",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 2,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر؛ نوع الطريق مُستكمل يدوياً"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.054599,
+     27.867896
+    ]
+   },
+   "properties": {
+    "id": 4,
+    "incident_date": "2021-09-20",
+    "year": 2021,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم اتوبيس بجمل",
+    "incident_location": "الطريق الجديد قبل شرم الشيخ 18ك",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "أتوبيس",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 22,
+    "injured_total": 22,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 1,
+    "deaths_total": 1,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "الأصل: \"22مصاب+ جثة\" - تم فصل المصابين عن الوفاة؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.8966606382896,
+     29.2574147144819
+    ]
+   },
+   "properties": {
+    "id": 5,
+    "incident_date": "2021-09-23",
+    "year": 2021,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ميكروباص بجمل",
+    "incident_location": "امام مصنع جبس ابوزنيمة - الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ميكروباص",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 3,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.688639128803,
+     29.7711709632101
+    ]
+   },
+   "properties": {
+    "id": 6,
+    "incident_date": "2021-09-27",
+    "year": 2021,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ميكروباص بجمل",
+    "incident_location": "الطريق الجديد بين كارتة عيون موسي ومدينة راس سدر",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ميكروباص",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 2,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.711182,
+     29.742501
+    ]
+   },
+   "properties": {
+    "id": 7,
+    "incident_date": "2021-10-08",
+    "year": 2021,
+    "month_no": 10,
+    "month_name_ar": "أكتوبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ملاكي بجمل",
+    "incident_location": "الطريق الجديد قبل عيون موسي10ك من ناحية راس سدر",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 3,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "تم تصحيح التاريخ (كان اليوم والشهر مقلوبين)؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.688639128803,
+     29.7711709632101
+    ]
+   },
+   "properties": {
+    "id": 8,
+    "incident_date": "2022-01-05",
+    "year": 2022,
+    "month_no": 1,
+    "month_name_ar": "يناير",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ملاكي بجمل",
+    "incident_location": "الطريق الجديد بين عيون موسي وراس سدر",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 0,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "لا يوجد مصابين",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "تم تصحيح التاريخ (كان اليوم والشهر مقلوبين)؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.96608904656832,
+     29.20240888408701
+    ]
+   },
+   "properties": {
+    "id": 9,
+    "incident_date": "2022-05-08",
+    "year": 2022,
+    "month_no": 5,
+    "month_name_ar": "مايو",
+    "city": "أبو رديس",
+    "incident_description": "تصادم سيارة ملاكي مع جمل",
+    "incident_location": "امام نقطه اسعاف حمام فرعون",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.88479408377565,
+     27.95717472832178
+    ]
+   },
+   "properties": {
+    "id": 10,
+    "incident_date": "2022-07-05",
+    "year": 2022,
+    "month_no": 7,
+    "month_name_ar": "يوليو",
+    "city": "طور سيناء",
+    "incident_description": "تصادم اتوبيس تابع لشركه الموده بجمل",
+    "incident_location": "علي بعد 8 ك من الطور اتجاه شرم",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "أتوبيس",
+    "injured_egyptian": 3,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.6474471792508,
+     28.9803934036158
+    ]
+   },
+   "properties": {
+    "id": 11,
+    "incident_date": "2022-08-07",
+    "year": 2022,
+    "month_no": 8,
+    "month_name_ar": "أغسطس",
+    "city": "نويبع",
+    "incident_description": "تصادم ملاكي بجمل",
+    "incident_location": "امام بنزينة وطنية - نويبع",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 1,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى نويبع",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "تم تصحيح التاريخ (كان اليوم والشهر مقلوبين)؛ نوع الطريق مستنتج (نفس موقع حادث 2023-11-10)؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.275056,
+     28.788573
+    ]
+   },
+   "properties": {
+    "id": 12,
+    "incident_date": "2022-08-11",
+    "year": 2022,
+    "month_no": 8,
+    "month_name_ar": "أغسطس",
+    "city": "سانت كاترين",
+    "incident_description": "تصادم سيارة بجمل",
+    "incident_location": "بعد كمين سعال 2 ك اتجاه نويبع",
+    "road_type": "داخلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "سيارة (غير محدد)",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 0,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "لا يوجد مصابين",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "تم تصحيح التاريخ (كان اليوم والشهر مقلوبين)؛ المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر؛ نوع الطريق مُستكمل يدوياً"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.88809733592648,
+     28.17898749994599
+    ]
+   },
+   "properties": {
+    "id": 13,
+    "incident_date": "2022-08-18",
+    "year": 2022,
+    "month_no": 8,
+    "month_name_ar": "أغسطس",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "الطريق الجديد امام وادي الابيض مابين كارته الطور وكارته المفارق",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 4,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 4,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.93218407005613,
+     29.36764533076246
+    ]
+   },
+   "properties": {
+    "id": 14,
+    "incident_date": "2022-09-12",
+    "year": 2022,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم اتوبيس سياحي بجمل",
+    "incident_location": "امام مصنع الجبس على الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "أتوبيس",
+    "injured_egyptian": 9,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 9,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": "تحقق: يوجد سجل آخر بنفس اليوم والموقع (قد يكون نفس الحادث)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.93218407005613,
+     29.36764533076246
+    ]
+   },
+   "properties": {
+    "id": 15,
+    "incident_date": "2022-09-12",
+    "year": 2022,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم اتوبيس تابع لمعسكر قوات امن شرم الشيخ بجمل",
+    "incident_location": "امام مصنع الجبس علي الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "أتوبيس",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": "تحقق: يوجد سجل آخر بنفس اليوم والموقع (قد يكون نفس الحادث)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.7516587190154,
+     29.5656612041233
+    ]
+   },
+   "properties": {
+    "id": 16,
+    "incident_date": "2022-11-14",
+    "year": 2022,
+    "month_no": 11,
+    "month_name_ar": "نوفمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم ملاكي مع جمل",
+    "incident_location": "الطريق الجديد بعد كارتة ابوصويرة اتجاه الشرم",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 1,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "بلاغات الإسعاف 2021-2022",
+    "data_quality_notes": "المدينة مستنتجة من الموقع؛ عدد المصابين بدون تصنيف جنسية في المصدر"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.33749292114434,
+     27.97918172278675
+    ]
+   },
+   "properties": {
+    "id": 17,
+    "incident_date": "2023-01-04",
+    "year": 2023,
+    "month_no": 1,
+    "month_name_ar": "يناير",
+    "city": "دهب",
+    "incident_description": "تصادم سيارة بجمل",
+    "incident_location": "بعد كمين دهب ب10ك طريق سعال",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "سيارة (غير محدد)",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى دهب",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.1882585150288,
+     28.89245488771892
+    ]
+   },
+   "properties": {
+    "id": 18,
+    "incident_date": "2023-03-16",
+    "year": 2023,
+    "month_no": 3,
+    "month_name_ar": "مارس",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ميكروباص بجمل",
+    "incident_location": "بعد كارته الطور ب40ك أتجاه أبو رديس الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ميكروباص",
+    "injured_egyptian": 5,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 5,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": "تحقق: يوجد سجل آخر بنفس اليوم والموقع (قد يكون نفس الحادث)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.1882585150288,
+     28.89245488771892
+    ]
+   },
+   "properties": {
+    "id": 19,
+    "incident_date": "2023-03-16",
+    "year": 2023,
+    "month_no": 3,
+    "month_name_ar": "مارس",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "بعد كارته الطور ب40ك أتجاه أبو رديس الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 6,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 6,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى أبو رديس المركزي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": "تحقق: يوجد سجل آخر بنفس اليوم والموقع (قد يكون نفس الحادث)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.32904806166874,
+     28.70923712115222
+    ]
+   },
+   "properties": {
+    "id": 20,
+    "incident_date": "2023-04-23",
+    "year": 2023,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ربع نقل بجمل",
+    "incident_location": "قبل مفارق كاترين ب10ك الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ربع نقل",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.32918753350304,
+     28.70908655915905
+    ]
+   },
+   "properties": {
+    "id": 21,
+    "incident_date": "2023-04-24",
+    "year": 2023,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "بعد مفارق كاترين ب15ك أتجاه الطور الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 3,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.61970234884124,
+     28.33653365361214
+    ]
+   },
+   "properties": {
+    "id": 22,
+    "incident_date": "2023-04-25",
+    "year": 2023,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "بعد كمين المفارق بحوالي 10ك أتجاه الطور الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 6,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 6,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.62307972613927,
+     28.24690523773497
+    ]
+   },
+   "properties": {
+    "id": 23,
+    "incident_date": "2023-08-26",
+    "year": 2023,
+    "month_no": 8,
+    "month_name_ar": "أغسطس",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "علي بعد حوالي 10ك من كارته مفارق كاترين أتجاه طور سيناء الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.88478277620679,
+     27.95737551809388
+    ]
+   },
+   "properties": {
+    "id": 24,
+    "incident_date": "2023-09-12",
+    "year": 2023,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "بعد الطور ب50ك أتجاه الشرم الطريق الجديد مابين شرم والطور",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 0,
+    "deaths_egyptian": 1,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 1,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.64612067791707,
+     28.98052095866149
+    ]
+   },
+   "properties": {
+    "id": 25,
+    "incident_date": "2023-11-10",
+    "year": 2023,
+    "month_no": 11,
+    "month_name_ar": "نوفمبر",
+    "city": "نويبع",
+    "incident_description": "تصادم سيارة ميكروباص بجمل",
+    "incident_location": "بنزينه وطنية مدخل الميناء بنويبع",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ميكروباص",
+    "injured_egyptian": 5,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 5,
+    "deaths_egyptian": 1,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 1,
+    "hospital": "مستشفى نويبع",
+    "source": "الملف التفصيلي",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.869345,
+     29.293053
+    ]
+   },
+   "properties": {
+    "id": 26,
+    "incident_date": "2024-04-07",
+    "year": 2024,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "رأس سدر",
+    "incident_description": "تصادم سيارة ربع نقل مع جمل",
+    "incident_location": "ملفات أبو زنيمه بعد حمام فرعون علي الطريق الساحلي رأس سدر",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ربع نقل",
+    "injured_egyptian": 3,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.886148,
+     28.072511
+    ]
+   },
+   "properties": {
+    "id": 27,
+    "incident_date": "2024-05-13",
+    "year": 2024,
+    "month_no": 5,
+    "month_name_ar": "مايو",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "الطريق الجديد قبل مدينه شرم الشيخ ب40ك",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.400373,
+     28.456853
+    ]
+   },
+   "properties": {
+    "id": 28,
+    "incident_date": "2024-05-20",
+    "year": 2024,
+    "month_no": 5,
+    "month_name_ar": "مايو",
+    "city": "دهب",
+    "incident_description": "تصادم سيارة ربع نقل بجمل",
+    "incident_location": "امام نقطه اسعاف وادي القط بعد دهب بحوالي 20ك اتجاه شرم الشيخ",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ربع نقل",
+    "injured_egyptian": 3,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى دهب",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.932533,
+     29.363079
+    ]
+   },
+   "properties": {
+    "id": 29,
+    "incident_date": "2024-09-19",
+    "year": 2024,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "امام مصنع الجبس الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 1,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.228013,
+     28.808715
+    ]
+   },
+   "properties": {
+    "id": 30,
+    "incident_date": "2024-09-28",
+    "year": 2024,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "سانت كاترين",
+    "incident_description": "تصادم سيارة بجمل",
+    "incident_location": "امام نقطه اسعاف التحرير",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "سيارة (غير محدد)",
+    "injured_egyptian": 4,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 4,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.553903,
+     28.4856
+    ]
+   },
+   "properties": {
+    "id": 31,
+    "incident_date": "2024-09-28",
+    "year": 2024,
+    "month_no": 9,
+    "month_name_ar": "سبتمبر",
+    "city": "طور سيناء",
+    "incident_description": "تصادم اتوبيس بجمل",
+    "incident_location": "الطريق الجديد بعد كارته الطور ب30ك اتجاه أبو رديس الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "أتوبيس",
+    "injured_egyptian": 3,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "الملف التفصيلي + ملف 2024",
+    "data_quality_notes": "الإحداثيات من ملف 2024 (تختلف عن الملف التفصيلي)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.719715,
+     28.320722
+    ]
+   },
+   "properties": {
+    "id": 32,
+    "incident_date": "2025-07-14",
+    "year": 2025,
+    "month_no": 7,
+    "month_name_ar": "يوليو",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي جملين",
+    "incident_location": "قبل الطور 40ك اتجاه المفارق الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "ملف 2025",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.286024,
+     27.907866
+    ]
+   },
+   "properties": {
+    "id": 33,
+    "incident_date": "2026-01-09",
+    "year": 2026,
+    "month_no": 1,
+    "month_name_ar": "يناير",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "الرويسات امام المركز الطبي",
+    "road_type": "داخلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "رفض النقل",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.120553,
+     27.857096
+    ]
+   },
+   "properties": {
+    "id": 34,
+    "incident_date": "2026-03-18",
+    "year": 2026,
+    "month_no": 3,
+    "month_name_ar": "مارس",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم سياره بجمل",
+    "incident_location": "الطريق الجديد بعد راس محمد ب20ك اتجاه الطور",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "سيارة (غير محدد)",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.573162,
+     28.446699
+    ]
+   },
+   "properties": {
+    "id": 35,
+    "incident_date": "2026-04-08",
+    "year": 2026,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة نقل بجمل",
+    "incident_location": "امام الريف المصري حارة المتوجه الي شرم الشيخ الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "نقل",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "ملف 2026",
+    "data_quality_notes": "بلاغ الإسعاف الأولي سجّل مصاباً واحداً (مبدئي) - الملف يسجل 2؛ يحتاج مراجعة"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.302565,
+     28.280865
+    ]
+   },
+   "properties": {
+    "id": 36,
+    "incident_date": "2026-04-18",
+    "year": 2026,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "دهب",
+    "incident_description": "تصادم سيارة ملاكي",
+    "incident_location": "طريق شرم دهب بعد كمين مدسوس اتجاه دهب",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 0,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "لا يوجد مصابين",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.383605,
+     27.981104
+    ]
+   },
+   "properties": {
+    "id": 37,
+    "incident_date": "2026-04-22",
+    "year": 2026,
+    "month_no": 4,
+    "month_name_ar": "أبريل",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "امام مطار الطور",
+    "road_type": "داخلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.617527,
+     28.407586
+    ]
+   },
+   "properties": {
+    "id": 38,
+    "incident_date": "2026-05-16",
+    "year": 2026,
+    "month_no": 5,
+    "month_name_ar": "مايو",
+    "city": "طور سيناء",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "قبل الطور 30ك قبل الريف المصري اتجاه المفارق الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 2,
+    "injured_foreign": 1,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 3,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مجمع الفيروز الطبي - طور سيناء",
+    "source": "ملف 2026",
+    "data_quality_notes": "المصاب الأجنبي جنسيته فلبينية (الأصل نص \"1(الفلبين)\")؛ تم تصحيح التاريخ من 2026-06-16 إلى 2026-05-16 حسب بلاغ الإسعاف رقم 3881945"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     34.30385,
+     27.865089
+    ]
+   },
+   "properties": {
+    "id": 39,
+    "incident_date": "2026-07-28",
+    "year": 2026,
+    "month_no": 7,
+    "month_name_ar": "يوليو",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم تاكسي بجمل",
+    "incident_location": "الهضبه شارع مجلس المدينه امام فندق عايده",
+    "road_type": "داخلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "تاكسي",
+    "injured_egyptian": 1,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 1,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     33.852796,
+     28.122174
+    ]
+   },
+   "properties": {
+    "id": 40,
+    "incident_date": "2026-10-01",
+    "year": 2026,
+    "month_no": 10,
+    "month_name_ar": "أكتوبر",
+    "city": "شرم الشيخ",
+    "incident_description": "تصادم سيارة ملاكي بجمل",
+    "incident_location": "طريق الطور شرم قبل شرم الشيخ ب 40ك الطريق الجديد",
+    "road_type": "دولي",
+    "incident_type": "تصادم",
+    "vehicle_type": "ملاكي",
+    "injured_egyptian": 0,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 0,
+    "deaths_egyptian": 1,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 1,
+    "hospital": "مستشفى شرم الشيخ الدولي",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.687274,
+     29.811576
+    ]
+   },
+   "properties": {
+    "id": 41,
+    "incident_date": "2026-11-17",
+    "year": 2026,
+    "month_no": 11,
+    "month_name_ar": "نوفمبر",
+    "city": "رأس سدر",
+    "incident_description": "تصادم سيارة نسيان بجمل",
+    "incident_location": "قبل كمين عيون موسي بحوالي 15 ك",
+    "road_type": "ساحلي",
+    "incident_type": "تصادم",
+    "vehicle_type": "سيارة (غير محدد)",
+    "injured_egyptian": 2,
+    "injured_foreign": 0,
+    "injured_arab": 0,
+    "injured_unclassified": 0,
+    "injured_total": 2,
+    "deaths_egyptian": 0,
+    "deaths_foreign": 0,
+    "deaths_arab": 0,
+    "deaths_unclassified": 0,
+    "deaths_total": 0,
+    "hospital": "مستشفى رأس سدر المركزي",
+    "source": "ملف 2026",
+    "data_quality_notes": null
+   }
+  }
+ ]
+}
